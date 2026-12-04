@@ -56,8 +56,18 @@ namespace Engine {
 				instance.Rotation = ui->Rotation;
 
 				Renderer::SubmitUI(instance, shader, ui->texture.get(), ui->ZOrder);
+
 			}
 		}
 
+		void SubmitText(EntityManager& entities) {
+			for (Entity* entity : entities.GetEntities()) {
+				auto* text = entity->GetComponent<UITextComponent>();
+				if (!text || !text->Visible)
+					continue;
+
+				Renderer::SubmitText(*text);
+			}
+		}
 	}
 }

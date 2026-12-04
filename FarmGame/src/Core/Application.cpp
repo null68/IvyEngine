@@ -37,7 +37,7 @@ namespace Engine {
 					RenderSystems::SubmitMeshes(*scene->m_EntityManager);
 					RenderSystems::SubmitParticles(*scene->m_EntityManager);
 					RenderSystems::SubmitUI(*scene->m_EntityManager);
-
+					RenderSystems::SubmitText(*scene->m_EntityManager);
 					Renderer::EndScene();
 				}
 			}

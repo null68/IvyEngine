@@ -28,6 +28,10 @@ namespace Engine {
 		std::unique_ptr<Texture> m_Texture;
 		std::array<Glyph, GlyphCount> m_Glyphs{};
 		int m_PixelSize = 48;
+
+		const Glyph& Get(unsigned char c) const {
+			return m_Glyphs[c < GlyphCount ? c : 0];
+		}
 	};
 
 }

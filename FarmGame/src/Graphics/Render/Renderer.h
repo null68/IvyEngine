@@ -11,7 +11,7 @@
 #include "../../ECS/Components/TransformComponent.h"
 #include "../../ECS/Components/MaterialComponent.h"
 #include "../../Graphics/Particle/Particle.h"
-
+#include "../../ECS/Components/UITextComponent.h"
 namespace Engine {
 	class Renderer {
 	public:
@@ -29,6 +29,7 @@ namespace Engine {
 		static void Submit(const Mesh& mesh, TransformComponent& transform, MaterialComponent& material);
 		static void SubmitParticle(const Particle& particle, ShaderProgram* shader, const Texture* texture, RenderQueue queue = RenderQueue::Particles);
 		static void SubmitUI(const UIBatch::InstanceData& instance, ShaderProgram* shader, const Texture* texture, int zOrder);
+		static void SubmitText(const UITextComponent& uitext);
 	private:
 		struct MeshBatchKey {
 			ShaderProgram* shader;

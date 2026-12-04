@@ -178,6 +178,43 @@ namespace Engine {
 		batch->Submit(instance);
 	}
 
+	void Renderer::SubmitText(const UITextComponent& uitext) {
+		if (!uitext.Visible || !uitext.font || !uitext.font->m_Texture)
+			return;
+
+		const Font& font = *uitext.font;
+		const Texture* texture = font.m_Texture.get();
+		ShaderProgram* shader = uitext.shader ? uitext.shader.get() : ShaderStorage::GetInstance().Get("UIShader").get();
+
+		const float lineHeight = font.m_PixelSize * uitext.Scale;
+		float penX = uitext.Position.x;
+		float baseY = uitext.Position.y + font.m_PixelSize * uitext.Scale;
+
+		for (unsigned char c : uitext.Text) {
+			if (c == '\n') {
+				penX = uitext.Position.x;
+				baseY += lineHeight;
+				continue;
+			}
+
+			const Glyph& g = font.Get(c);
+
+			if (g.m_Width > 0) {
+				UIBatch::InstanceData instance{};
+				instance.Position = { penX + g.m_BearingX * uitext.Scale, baseY - g.m_BearingY * uitext.Scale };
+				instance.Size = { g.m_Width * uitext.Scale, g.m_Height * uitext.Scale };
+				instance.Color = uitext.Color;
+				instance.Rotation = 0.0f;
+				instance.UVRect = { g.m_U0, g.m_V0, g.m_U1, g.m_V1 };
+
+				SubmitUI(instance, shader, texture, uitext.ZOrder);
+			}
+
+			penX += g.m_Advance * uitext.Scale;
+		}
+	}
+
+
 	void Renderer::ApplyRenderState(RenderQueue queue) {
 		switch (queue) {
 		case RenderQueue::Opaque: 
