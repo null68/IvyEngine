@@ -84,7 +84,7 @@ namespace Engine {
             atlasWidth * atlasHeight, 0
         );
 
-        std::unordered_map<unsigned char, Glyph> glyphs;
+        std::array<Glyph, Font::GlyphCount> glyphs{};
 
         int x = padding;
         int y = padding;
@@ -144,7 +144,7 @@ namespace Engine {
                 rowHeight = std::max(rowHeight, glyph.m_Height);
             }
 
-            glyphs.emplace(static_cast<unsigned char>(c), glyph);
+            glyphs[c] = glyph;
         }
 
         glPixelStorei(GL_UNPACK_ALIGNMENT, previousUnpackAlignment);
