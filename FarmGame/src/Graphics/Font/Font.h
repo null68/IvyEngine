@@ -1,4 +1,7 @@
+#pragma once
+
 #include <memory>
+#include <array>
 #include "../Texture/Texture.h"
 #include <unordered_map>
 
@@ -16,12 +19,14 @@ namespace Engine {
 		int m_BearingX = 0;
 		int m_BearingY = 0;
 
-		unsigned int m_Advance = 0;
+		float m_Advance = 0.0f;
 	};
 
 	struct Font {
+		static const int GlyphCount = 128;
+
 		std::unique_ptr<Texture> m_Texture;
-		std::unordered_map<unsigned char, Glyph> m_Glyphs;
+		std::array<Glyph, GlyphCount> m_Glyphs{};
 		int m_PixelSize = 48;
 	};
 
