@@ -21,11 +21,6 @@ namespace Engine {
 			Window->PollEvents();
 			Time::Update();
 
-			if (Input->IsKeyPressed(GLFW_KEY_ESCAPE)) { 
-				std::cout << "Escape key pressed. Exiting application." << std::endl;
-				break;
-			}
-
 			Scene* scene = SceneManager::GetInstance().GetActiveScene();
 			if (scene) {
 				scene->m_EntityManager->Update(Time::DeltaTime());

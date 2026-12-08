@@ -1,6 +1,7 @@
 #pragma once
 
 #include <GLFW/glfw3.h>
+#include <unordered_map>
 
 namespace Engine
 {
@@ -10,6 +11,7 @@ namespace Engine
 		Input(GLFWwindow* window);
 		virtual ~Input();
 		bool IsKeyPressed(int keycode);
+		bool IsKeyPressedOnce(int keycode);
 		bool IsMouseButtonPressed(int button);
 		void GetMousePosition(double& xpos, double& ypos);
 		void SetMousePosition(double xpos, double ypos);
@@ -19,5 +21,6 @@ namespace Engine
 	private:
 		GLFWwindow* m_Window;
 		static Input* s_Instance;
+		std::unordered_map<int, bool> m_KeyStates;
 	};
 }

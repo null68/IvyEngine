@@ -13,6 +13,15 @@ namespace Engine {
 	bool Input::IsKeyPressed(int keycode) {
 		return glfwGetKey(m_Window, keycode) == GLFW_PRESS;
 	}
+	bool Input::IsKeyPressedOnce(int keycode) {
+		bool pressed = IsKeyPressed(keycode);
+		bool& state = m_KeyStates[keycode];
+		
+		bool isJustPressed = pressed && !state;
+		state = pressed;
+
+		return isJustPressed;
+	}
 	bool Input::IsMouseButtonPressed(int button) {
 		return glfwGetMouseButton(m_Window, button) == GLFW_PRESS;
 	}
