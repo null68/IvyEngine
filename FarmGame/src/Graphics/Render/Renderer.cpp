@@ -2,7 +2,7 @@
 #include "../Shader/ShaderStorage.h"
 #include "../Texture/TextureStorage.h"
 #include "../Geometry/QuadGeometry.h"
-
+#include "RenderStats.h"
 #include <glad/glad.h>
 #include <algorithm>
 
@@ -63,6 +63,7 @@ namespace Engine {
 	}
 
 	void Renderer::BeginScene(CameraComponent& camera) {
+		RenderStats::Reset();
 		s_ActiveCamera = &camera;
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
@@ -115,7 +116,8 @@ namespace Engine {
 			default:
 				batch->Flush(view, projection);
 				break;
-			}
+			}            
+			RenderStats::Batches++;
 		}
 
 		ApplyRenderState(RenderQueue::Opaque); 

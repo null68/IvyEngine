@@ -1,6 +1,6 @@
 #include "MeshBatch.h"
 #include <glad/glad.h>
-
+#include "RenderStats.h"
 namespace Engine {
 	MeshBatch::MeshBatch(ShaderProgram* shader)
 		: m_Shader(shader) {
@@ -61,6 +61,7 @@ namespace Engine {
 			nullptr,
 			static_cast<GLsizei>(m_Transforms.size())
 		);
+		RenderStats::DrawCalls++;
 		m_Transforms.clear();
 	}
 

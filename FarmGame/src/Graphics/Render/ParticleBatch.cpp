@@ -1,5 +1,6 @@
 #include "ParticleBatch.h"
 #include "../Geometry/QuadGeometry.h"
+#include "RenderStats.h"
 
 #include <glad/glad.h>
 #include <cstddef>
@@ -83,6 +84,7 @@ namespace Engine {
 			nullptr,
 			static_cast<GLsizei>(m_Instances.size())
 		);
+		RenderStats::Reset();
 		glBindVertexArray(0);
 
 		m_Instances.clear();

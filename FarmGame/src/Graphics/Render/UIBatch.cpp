@@ -3,6 +3,7 @@
 
 #include <glad/glad.h>
 #include <cstddef>
+#include "RenderStats.h"
 
 namespace Engine {
 	UIBatch::UIBatch(ShaderProgram* shader, const Texture* texture, int zOrder)
@@ -87,6 +88,7 @@ namespace Engine {
 			nullptr,
 			static_cast<GLsizei>(m_Instances.size())
 		);
+		RenderStats::DrawCalls++;
 		glBindVertexArray(0);
 
 		m_Instances.clear();
