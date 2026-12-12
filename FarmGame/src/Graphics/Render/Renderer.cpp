@@ -128,11 +128,9 @@ namespace Engine {
 	BatchT* Renderer::GetOrCreateBatch(std::unordered_map<KeyT, std::vector<BatchT*>, HasherT>& lookup, const KeyT& key, FactoryFn&& factory) {
 		auto& batches = lookup[key];
 
-		for (BatchT* batch : batches) {
-			if (!batch->IsFull()) {
-				return batch;
-			}
-		}
+		auto it = std::partition_point(batches.begin(), batches.end(),
+			[](BatchT* b) { return b->IsFull(); });
+		if (it != batches.end()) return *it;
 
 		auto owned = factory();
 		BatchT* batch = owned.get();
@@ -253,5 +251,13 @@ namespace Engine {
 			glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 			break;
 		}
+	}
+
+	MeshBatch* Renderer::CreateStaticBatch(const Mesh& mesh, const MaterialComponent& material, std::vector<glm::mat4> transforms) {
+		auto owned = std::make_unique<MeshBatch>(material.shader.get());
+		MeshBatch* batch = owned.get();
+		batch->SetStatic(mesh, material, std::move(transforms));
+		s_Batches.push_back(std::move(owned));
+		return batch;
 	}
 }

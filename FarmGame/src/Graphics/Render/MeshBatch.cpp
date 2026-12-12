@@ -10,6 +10,7 @@ namespace Engine {
 	}
 	void MeshBatch::Begin()
 	{
+		if (m_Static) return;
 		m_Transforms.clear();
 		m_Mesh = nullptr;
 		m_Material = nullptr;
@@ -62,18 +63,27 @@ namespace Engine {
 			static_cast<GLsizei>(m_Transforms.size())
 		);
 		RenderStats::DrawCalls++;
-		m_Transforms.clear();
+		if(!m_Static) m_Transforms.clear();
 	}
 
 	void MeshBatch::End() {
 		if (!HasContent())
 			return;
+		if (m_Static && m_Uploaded) return;
 
 		UploadInstanceBuffer();
+		m_Uploaded = true;
 	}
 
 	bool MeshBatch::IsFull() const {
 		return m_Transforms.size() >= MAX_INSTANCES;
 	}
 
+	void MeshBatch::SetStatic(const Mesh& mesh, const MaterialComponent& material, std::vector<glm::mat4> transforms) {
+		m_Static = true;
+		m_Mesh = &mesh;
+		m_StaticMaterial = material;
+		m_Material = &m_StaticMaterial;
+		m_Transforms = std::move(transforms);
+	}
 }

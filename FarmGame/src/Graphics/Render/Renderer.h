@@ -30,6 +30,7 @@ namespace Engine {
 		static void SubmitParticle(const Particle& particle, ShaderProgram* shader, const Texture* texture, RenderQueue queue = RenderQueue::Particles);
 		static void SubmitUI(const UIBatch::InstanceData& instance, ShaderProgram* shader, const Texture* texture, int zOrder);
 		static void SubmitText(const UITextComponent& uitext);
+		static MeshBatch* CreateStaticBatch(const Mesh& mesh, const MaterialComponent& material, std::vector<glm::mat4> transforms);
 	private:
 		struct MeshBatchKey {
 			ShaderProgram* shader;

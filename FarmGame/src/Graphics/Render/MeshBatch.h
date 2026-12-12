@@ -24,6 +24,8 @@ namespace Engine {
 
 		void Submit(const Mesh& mesh, const TransformComponent& transform, const MaterialComponent& material);
 
+		void SetStatic(const Mesh& mesh, const MaterialComponent& material, std::vector<glm::mat4> transforms);
+
 		const Mesh* GetMesh() const { return m_Mesh; }
 		const MaterialComponent* GetMaterial() const { return m_Material; }
 		inline ShaderProgram* GetShader() const { return m_Shader; }
@@ -39,5 +41,9 @@ namespace Engine {
 		static constexpr size_t MAX_INSTANCES = 1024;
 		
 		unsigned int m_InstanceVBO = 0;
+
+		bool m_Static = false;
+		bool m_Uploaded = false;
+		MaterialComponent m_StaticMaterial;
 	};
 }

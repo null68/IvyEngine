@@ -59,8 +59,8 @@ namespace Engine {
 			};
 
 			mesh->indices = {
-				0, 1, 2,
-				2, 3, 0
+				0, 2, 1,
+				2, 0, 3
 			};
 
 			return mesh;
