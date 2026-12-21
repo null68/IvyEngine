@@ -79,6 +79,11 @@ namespace Engine {
 		return m_Transforms.size() >= MAX_INSTANCES;
 	}
 
+	void MeshBatch::SetTransforms(std::vector<glm::mat4> transforms) {
+		m_Transforms = std::move(transforms);
+		m_Uploaded = false; 
+	}
+
 	void MeshBatch::SetStatic(const Mesh& mesh, const MaterialComponent& material, std::vector<glm::mat4> transforms) {
 		m_Static = true;
 		m_Mesh = &mesh;

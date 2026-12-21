@@ -25,6 +25,7 @@ namespace Engine {
 		void Submit(const Mesh& mesh, const TransformComponent& transform, const MaterialComponent& material);
 
 		void SetStatic(const Mesh& mesh, const MaterialComponent& material, std::vector<glm::mat4> transforms);
+		void SetTransforms(std::vector<glm::mat4> transforms);
 
 		const Mesh* GetMesh() const { return m_Mesh; }
 		const MaterialComponent* GetMaterial() const { return m_Material; }
